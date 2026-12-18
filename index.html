@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solana NFT Rarity</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Solana NFT Rarity</h1>
+      <p>
+        Rank every NFT in a Solana collection by rarity, browse them by trait and export the
+        ranks. Load a collection from chain, or a folder of metadata files before you mint.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Load a collection</h2>
+        <form id="chain-form" class="row">
+          <select id="chain-source" aria-label="Address type"></select>
+          <input
+            id="chain-address"
+            aria-label="Address"
+            placeholder="Address"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Load</button>
+        </form>
+        <p class="hint">
+          Or pick metadata JSON files. A folder from an art generator works: images next to the
+          JSON files show up in the gallery.
+        </p>
+        <div class="row">
+          <label class="file">
+            Pick files
+            <input id="pick-files" type="file" accept=".json,image/*" multiple>
+          </label>
+          <label class="file">
+            Pick a folder
+            <input id="pick-folder" type="file" webkitdirectory>
+          </label>
+        </div>
+        <p id="load-status" class="status" role="status"></p>
+      </section>
+
+      <section id="results" hidden>
+        <div class="row spread">
+          <h2 id="collection-name"></h2>
+          <div class="row">
+            <button id="export-csv" type="button">Export CSV</button>
+            <button id="export-json" type="button">Export JSON</button>
+          </div>
+        </div>
+        <p id="collection-summary" class="status"></p>
+        <div class="row">
+          <select id="method" aria-label="Rarity method"></select>
+          <select id="sort" aria-label="Sort">
+            <option value="rarest">Rarest first</option>
+            <option value="common">Most common first</option>
+            <option value="number">By number</option>
+          </select>
+          <input
+            id="search"
+            type="search"
+            aria-label="Search"
+            placeholder="Search by number or name"
+          >
+        </div>
+        <p id="method-hint" class="hint"></p>
+        <div class="browse">
+          <aside>
+            <div class="row spread">
+              <h3>Traits</h3>
+              <button id="clear-filters" type="button" class="link" hidden>Clear</button>
+            </div>
+            <div id="filters"></div>
+          </aside>
+          <div>
+            <p id="match-count" class="status"></p>
+            <div id="grid" class="grid"></div>
+            <button id="show-more" type="button" hidden>Show more</button>
+          </div>
+        </div>
+      </section>
+
+      <details id="settings">
+        <summary>Settings</summary>
+        <p class="hint">
+          The key is saved in this browser only. Collections are loaded from chain through Helius:
+          get a free API key at helius.dev. Metadata files need no key.
+        </p>
+        <form id="helius-form" class="row">
+          <input
+            id="helius-key"
+            aria-label="Helius API key"
+            placeholder="Helius API key"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Save</button>
+          <button id="helius-reset" type="button">Reset</button>
+        </form>
+        <p id="helius-current" class="status" role="status"></p>
+      </details>
+    </main>
+
+    <dialog id="detail">
+      <div class="detail">
+        <img id="detail-image" alt="">
+        <div>
+          <div class="row spread">
+            <h2 id="detail-name"></h2>
+            <button id="detail-close" type="button" aria-label="Close">Close</button>
+          </div>
+          <p id="detail-rank" class="rank"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Trait</th>
+                <th>Value</th>
+                <th>NFTs</th>
+              </tr>
+            </thead>
+            <tbody id="detail-traits"></tbody>
+          </table>
+          <div id="detail-links" class="row"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <footer>
+      <p>
+        Made by <a href="https://x.com/SolanaJax">Solana Jax</a>.
+        <a href="https://github.com/SolanaJax/solana-nft-rarity">Source code</a>.
+      </p>
+    </footer>
+  </body>
+</html>

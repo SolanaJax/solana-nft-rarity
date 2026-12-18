@@ -1,0 +1,14 @@
+{
+  "name": "solana-nft-rarity-bot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node --env-file=.env index.js"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1"
+  }
+}
